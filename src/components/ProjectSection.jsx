@@ -4,10 +4,39 @@ import { ArrowRight, ArrowLeft } from "lucide-react"
 
 const featuredProjects = [
     {
+        title: "FlowLens",
+        label: "Client project",
+        status: "Team project",
+        description: "A material-flow analysis platform developed with a team for Ingenics AG. FlowLens imports factory datasets, helps users review AI-assisted field mappings, and visualizes transitions between production areas in an interactive Sankey diagram.",
+        contribution: "I led backend development and worked on data extraction, schema recognition, mapping review and standardization.",
+        image: "/portfolio/projects/flowlens-sankey.jpg",
+        imageAlt: "FlowLens Sankey interface showing transitions between synthetic factory areas",
+        imageCaption: "FlowLens Sankey view with synthetic factory data",
+        technologies: ["React", "Node.js", "Express", "Docker", "AI integration"],
+        features: ["Dataset import", "Mapping review", "Data standardization", "Sankey visualization"],
+        sourceUrl: "https://gitlab.lrz.de/blueprint/blueprint",
+        sourceLabel: "GitLab",
+        demoUrl: "http://16.16.194.88/",
+    },
+    {
+        title: "FrameScout",
+        label: "Mobile project",
+        status: "v1.0.0",
+        description: "A cross-platform photoshoot planner for photographers. Users can organize shoots and reference photos, compare hourly forecasts, and plan a shoot time using Open-Meteo data.",
+        image: "/portfolio/projects/framescout-home.jpg",
+        imageAlt: "FrameScout home screen",
+        imageLayout: "phones",
+        technologies: ["React Native", "TypeScript", "Expo Router", "AsyncStorage", "Open-Meteo"],
+        features: ["Shoot management", "Hourly forecasts", "Camera and photos", "Offline cache"],
+        githubUrl: "https://github.com/dmitry-nazarov22/framescout",
+    },
+    {
         title: "Relay",
         status: "In development",
         description: "A cross-platform mobile app designed to create, schedule, and publish content across social platforms from one place. Inspired by my wife's content workflow, I'm building Relay with React Native and TypeScript, including the UI/UX and social platform integrations.",
         image: "/portfolio/projects/relay.png",
+        imageAlt: "Relay app interface for composing and sharing social media posts",
+        imageLayout: "mobile",
         technologies: ["React Native", "TypeScript", "UI/UX Design"],
         features: [],
     },
@@ -130,17 +159,23 @@ export const ProjectSection = () => {
                 {featuredProjects.map((project, index) => (
                     <article key={project.title} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${featuredProjects.length}: ${project.title}`} className="w-full shrink-0 snap-start rounded-2xl border border-primary/20 bg-card overflow-hidden shadow-lg">
                         <div className="grid md:grid-cols-2 h-full">
-                            <div className="flex items-center justify-center bg-black/10 p-6">
-                                <img
+                            <div className={project.imageLayout === "phones" ? "flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-800 to-slate-950 p-6" : "flex flex-col items-center justify-center bg-black/10 p-6"}>
+                                {project.imageLayout === "phones" ? (
+                                    <div className="flex items-center justify-center gap-3 sm:gap-5 w-full">
+                                        <img src={project.image} alt={project.imageAlt} className="w-[45%] max-w-[190px] rounded-[1.4rem] border-2 border-slate-600 shadow-xl" loading="lazy" />
+                                        <img src="/portfolio/projects/framescout-form.jpg" alt="FrameScout photoshoot form and hourly forecast" className="w-[45%] max-w-[190px] rounded-[1.4rem] border-2 border-slate-600 shadow-xl mt-10" loading="lazy" />
+                                    </div>
+                                ) : <img
                                     src={project.image}
-                                    alt={project.status ? "Relay app interface for composing and sharing social media posts" : project.title}
-                                    className={project.status ? "w-auto max-w-full h-[320px] md:h-[480px] object-contain rounded-3xl" : "w-full h-[260px] md:h-[480px] object-contain"}
+                                    alt={project.imageAlt || project.title}
+                                    className={project.imageLayout === "mobile" ? "w-auto max-w-full h-[320px] md:h-[480px] object-contain rounded-3xl" : "w-full h-[260px] md:h-[480px] object-contain"}
                                     loading="lazy"
-                                />
+                                />}
+                                {project.imageCaption && <p className="mt-3 text-center text-xs text-muted-foreground">{project.imageCaption}</p>}
                             </div>
                             <div className="p-6 sm:p-10 flex flex-col justify-center">
                                 <p className="text-primary font-semibold mb-3">
-                                    {project.status ? "Current Project" : "Featured Project"}
+                                    {project.label || (project.status ? "Current Project" : "Featured Project")}
                                 </p>
                                 <h3 className="text-3xl sm:text-4xl font-bold mb-4">{project.title}</h3>
                                 {project.status && (
@@ -149,6 +184,12 @@ export const ProjectSection = () => {
                                     </span>
                                 )}
                                 <p className="text-muted-foreground mb-8">{project.description}</p>
+                                {project.contribution && (
+                                    <div className="mb-6 border-l-2 border-primary/40 pl-4">
+                                        <h4 className="text-sm font-semibold mb-2">My Contribution</h4>
+                                        <p className="text-sm text-muted-foreground">{project.contribution}</p>
+                                    </div>
+                                )}
                                 {project.features.length > 0 && (
                                     <div className="grid grid-cols-2 gap-3 mb-8">
                                         {project.features.map(feature => (
@@ -166,11 +207,11 @@ export const ProjectSection = () => {
                                         </span>
                                     ))}
                                 </div>
-                                {(project.demoUrl || project.githubUrl) && (
+                                {(project.demoUrl || project.sourceUrl || project.githubUrl) && (
                                     <div className="flex flex-wrap gap-4 mt-8">
                                         {project.demoUrl && <a href={project.demoUrl} className="cosmic-button">Live Demo</a>}
-                                        {project.githubUrl && (
-                                            <a href={project.githubUrl} className="px-6 py-2 rounded-full border border-primary hover:bg-primary/10 transition">GitHub</a>
+                                        {(project.sourceUrl || project.githubUrl) && (
+                                            <a href={project.sourceUrl || project.githubUrl} className="px-6 py-2 rounded-full border border-primary hover:bg-primary/10 transition">{project.sourceLabel || "GitHub"}</a>
                                         )}
                                     </div>
                                 )}
