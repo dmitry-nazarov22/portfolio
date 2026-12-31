@@ -115,6 +115,7 @@ export const EducationSection = () => {
                                     "UI / UX Design",
                                     "Web Development",
                                     "Data Analytics",
+                                    "Cross-Platform Mobile Development (React Native)",
                                 ].map(course => (
                                     <div
                                         key={course}
@@ -145,7 +146,6 @@ export const EducationSection = () => {
                             <div className="space-y-3">
 
                                 {[
-                                    "Cross-Platform Mobile Development (React Native)",
                                     "Native Mobile Development (Kotlin / Swift)",
                                     "Advanced Full-Stack Development",
                                     "Modern Software Engineering",

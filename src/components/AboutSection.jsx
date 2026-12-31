@@ -16,14 +16,14 @@ export const AboutSection = () => {
                     <h3 className="text-2xl font-semibold">Hi, I'm Dmitry Nazarov</h3>
 
                     <p className="text-muted-foreground">
-                        I'm an IT student at Tampere University of Applied Sciences. My focus is full-stack development, and I'm expanding into cross-platform mobile apps with React Native and native development with Kotlin and Swift.
+                        I'm a final-year IT student at Tampere University of Applied Sciences focused on full-stack and mobile development. I enjoy building backend services and cross-platform applications with React Native and TypeScript.
                     </p>
 
                     <p className="text-muted-foreground">
-                        During my studies I've worked with React, Java, Spring Boot, Node.js and PostgreSQL while developing academic and personal projects.
+                        I worked on backend development and team coordination for FlowLens, a project for Ingenics AG, including dataset extraction, AI-assisted mapping, standardization and AWS deployment. I also built FrameScout, a cross-platform photoshoot planner with Expo, local storage and weather integration.
                     </p>
                     <p>
-                        I'm currently looking for my first internship or junior developer position where I can continue learning while contributing to real software.
+                        I'm looking for a Spring 2027 software development internship where I can contribute to a development team and grow as an engineer.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">

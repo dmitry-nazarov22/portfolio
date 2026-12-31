@@ -8,6 +8,7 @@ import {
     FaGithub,
     FaNodeJs,
     FaPython,
+    FaAws,
 } from "react-icons/fa";
 
 import {
@@ -24,6 +25,8 @@ import {
     SiPassport,
     SiKotlin,
     SiSwift,
+    SiExpo,
+    SiGitlab,
 } from "react-icons/si";
 
 import { Monitor, Server, Smartphone, Database, Wrench, Lock } from "lucide-react";
@@ -61,6 +64,8 @@ const techCategories = [
     icon: Smartphone,
     technologies: [
       { name: "React Native", icon: FaReact },
+      { name: "Expo Router", icon: SiExpo },
+      { name: "AsyncStorage", icon: Database },
       { name: "Kotlin", icon: SiKotlin },
       { name: "Swift", icon: SiSwift },
     ],
@@ -83,7 +88,9 @@ const techCategories = [
     technologies: [
       { name: "Git", icon: FaGitAlt },
       { name: "GitHub", icon: FaGithub },
+      { name: "GitLab", icon: SiGitlab },
       { name: "Docker", icon: FaDocker },
+      { name: "AWS", icon: FaAws },
       { name: "JUnit", icon: SiJunit5 },
       { name: "Jest", icon: SiJest },
       { name: "Supertest", icon: Wrench },
