@@ -1,35 +1,17 @@
-import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
-import { cn } from '@/lib/utils';
 
 export const ThemeToggle = () => {
-    const [isDarkMode, setIsDarkMode] = useState(() => document.documentElement.classList.contains("dark"))
-
+    const [isDarkMode, setIsDarkMode] = useState(() => document.documentElement.classList.contains("dark"));
     useEffect(() => {
         document.documentElement.classList.toggle("dark", isDarkMode);
-        try {
-            localStorage.setItem("theme", isDarkMode ? "dark" : "light");
-        } catch {
-            // Theme switching still works when browser storage is unavailable.
-        }
-    }, [isDarkMode])
-
-    const toggleTheme = () => {
-        setIsDarkMode(current => !current);
-    }
-
+        try { localStorage.setItem("theme", isDarkMode ? "dark" : "light"); } catch { /* Storage is optional. */ }
+    }, [isDarkMode]);
     return (
-        <button aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"} onClick={toggleTheme} className={cn(
-            "max-sm:hidden p-2 rounded-full transition-colors duration-300",
-            "inline-flex items-center justify-center",
-            "focus:outline-hidden"
-
-        )}>
-
-            {isDarkMode ? (
-                <Sun className="h-6 w-6 text-white-300" />
-            ) : (
-                <Moon className="h-6 w-6 text-blue-900" />)}
-    </button>
-    )
-}
+        <button type="button" aria-label={isDarkMode ? "Switch to light theme" : "Switch to dark theme"} onClick={() => setIsDarkMode(current => !current)} className="p-3 cursor-pointer focus-visible:outline-2">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+                <circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" />
+                <path d="M8 2a6 6 0 0 1 0 12Z" fill="currentColor" />
+            </svg>
+        </button>
+    );
+};
