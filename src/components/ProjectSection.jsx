@@ -1,4 +1,5 @@
 import "./ProjectSection.css";
+import { Disclosure } from "./Disclosure";
 
 const featuredProjects = [
     {
@@ -129,7 +130,11 @@ export const ProjectSection = () => (
                     <p className="text-sm opacity-85 leading-relaxed">{project.description}</p>
                     {project.contribution && <p className="text-sm opacity-85 leading-relaxed">{project.contribution}</p>}
                     <p className="text-xs opacity-75">{project.technologies.join(" · ")}</p>
-                    {project.features.length > 0 && <details className="text-sm"><summary className="cursor-pointer">Features</summary><ul className="list-disc pl-5 mt-2">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></details>}
+                    {project.features.length > 0 && (
+                        <Disclosure title="Features" className="text-sm" triggerClassName="disclosure-inline">
+                            <ul className="list-disc pl-5 mt-2">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul>
+                        </Disclosure>
+                    )}
                     <ProjectLinks project={project} />
                 </article>
             ))}
@@ -137,20 +142,21 @@ export const ProjectSection = () => (
         <div className="mt-20">
             <h3 className="text-2xl font-semibold tracking-tight mb-5">More projects</h3>
             {projects.map(project => (
-                <details key={project.id} className="group border-b border-border">
-                    <summary className="flex items-center justify-between cursor-pointer py-5 list-none [&::-webkit-details-marker]:hidden">
-                        {project.title}<span aria-hidden="true" className="group-open:hidden">+</span><span aria-hidden="true" className="hidden group-open:inline">−</span>
-                    </summary>
-                    <div className="grid md:grid-cols-2 gap-6 pb-6">
-                        <img src={project.image} alt={project.title} loading="lazy" className="w-full max-h-64 object-contain bg-card p-4" />
-                        <div className="space-y-3 text-sm">
-                            <p>{project.description}</p>
-                            {project.contribution && <p>{project.contribution}</p>}
-                            <p className="opacity-75">{project.tags.join(" · ")}</p>
-                            <ProjectLinks project={project} />
-                        </div>
+                <Disclosure
+                    key={project.id}
+                    title={project.title}
+                    className="border-b border-border"
+                    triggerClassName="py-5"
+                    panelClassName="grid md:grid-cols-2 gap-6 pb-6"
+                >
+                    <img src={project.image} alt={project.title} loading="lazy" className="w-full max-h-64 object-contain bg-card p-4" />
+                    <div className="space-y-3 text-sm">
+                        <p>{project.description}</p>
+                        {project.contribution && <p>{project.contribution}</p>}
+                        <p className="opacity-75">{project.tags.join(" · ")}</p>
+                        <ProjectLinks project={project} />
                     </div>
-                </details>
+                </Disclosure>
             ))}
             <a href="https://github.com/dmitry-nazarov22" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm">Check My Github</a>
         </div>
