@@ -1,5 +1,5 @@
 export const EducationSection = () => (
-    <section id="education" className="container mx-auto max-w-6xl py-16 md:py-24 grid md:grid-cols-[2fr_3fr] gap-8">
+    <section id="education" className="portfolio-section py-16 md:py-24 grid md:grid-cols-[2fr_3fr] gap-8">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Education</h2>
         <div className="space-y-5">
             <div className="flex flex-wrap justify-between gap-2">

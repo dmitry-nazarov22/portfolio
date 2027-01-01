@@ -99,8 +99,8 @@ const techCategories = [
 ];
 
 export const SkillsSection = () => (
-    <section id="skills" className="py-16 md:py-24 px-6">
-        <div className="container mx-auto max-w-6xl grid md:grid-cols-[2fr_3fr] gap-8">
+    <section id="skills" className="portfolio-section py-16 md:py-24">
+        <div className="grid md:grid-cols-[2fr_3fr] gap-8">
             <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Tech Stack</h2>
             <dl>
                 {techCategories.map(category => (

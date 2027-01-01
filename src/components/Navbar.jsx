@@ -1,7 +1,8 @@
 import { ThemeToggle } from "./ThemeToggle";
 
 export const Navbar = () => (
-    <header className="absolute top-0 right-0 z-40 p-6">
+    <header className="portfolio-header">
+        <a href="#hero" className="portfolio-mark" aria-label="Dmitry Nazarov, home">DN</a>
         <ThemeToggle />
     </header>
 );
