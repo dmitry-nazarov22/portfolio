@@ -338,9 +338,18 @@ main a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px
 }
 .model-overlay canvas { display: block; }
 .model-hint {
-  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
   font-size: 0.75rem;
   color: hsl(var(--foreground) / 0.65);
+}
+.model-hint button {
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .about-copy h2, .portfolio-section > h2, .portfolio-section > .grid > h2 {
   font-size: clamp(2.5rem, 4.5vw, 5rem);

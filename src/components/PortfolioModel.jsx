@@ -6,7 +6,7 @@ import * as THREE from "three";
 const url = import.meta.env.BASE_URL + "models/Dmitry-Quiet.glb";
 const metalColor = new THREE.Color("#bfc4c8");
 
-function Character({ progress, rotationRef }) {
+function Character({ progress, rotationRef, dragRef, activeRef, autoRotate }) {
     const { scene } = useGLTF(url);
     const group = useRef(null);
     const { model, materials, updateMaterials } = useMemo(() => {
@@ -51,7 +51,11 @@ function Character({ progress, rotationRef }) {
 
     useEffect(() => () => materials.forEach(({ material }) => material.dispose()), [materials]);
 
-    useFrame(({ camera, size }) => {
+    useFrame(({ camera, size }, delta) => {
+        if (autoRotate && activeRef.current && dragRef.current === null &&
+            document.visibilityState === "visible") {
+            rotationRef.current += Math.min(delta, 0.05) * 0.16;
+        }
         const p = progress.current;
         const aspect = size.width / Math.max(size.height, 1);
         const bodyDistance = Math.max(2.22, 1.15 / aspect) / (2 * Math.tan(THREE.MathUtils.degToRad(19)));
@@ -65,10 +69,12 @@ function Character({ progress, rotationRef }) {
     return <group ref={group}><primitive object={model} /></group>;
 }
 
-export function PortfolioModel({ rotationRef }) {
+export function PortfolioModel({ rotationRef, autoRotate }) {
     const overlay = useRef(null);
     const progress = useRef(0);
-    const drag = useRef(null);
+    const dragRef = useRef(null);
+    const activeRef = useRef(false);
+
     useEffect(() => {
         let frame;
         let last = "";
@@ -87,6 +93,8 @@ export function PortfolioModel({ rotationRef }) {
                 const width = lerp(a.width, b.width), height = lerp(a.height, b.height);
                 const visible = top < window.innerHeight && top + height > 0;
                 const interactive = p === 1 && visible;
+                const visibleAboutHeight = Math.max(0, Math.min(b.bottom, window.innerHeight) - Math.max(b.top, 0));
+                activeRef.current = interactive && visibleAboutHeight >= b.height * 0.35;
                 const style = [left, top, width, height, visible, interactive].join(",");
                 if (style !== last) {
                     Object.assign(overlay.current.style, {
@@ -105,14 +113,19 @@ export function PortfolioModel({ rotationRef }) {
     }, []);
 
     return <div ref={overlay} className="model-overlay" aria-hidden="true"
-        onPointerDown={e => { drag.current = e.clientX; e.currentTarget.setPointerCapture(e.pointerId); }}
+        onPointerDown={e => {
+            dragRef.current = e.clientX;
+            e.currentTarget.setPointerCapture(e.pointerId);
+        }}
         onPointerMove={e => {
-            if (drag.current !== null) {
-                rotationRef.current += (e.clientX - drag.current) * 0.012;
-                drag.current = e.clientX;
+            if (dragRef.current !== null) {
+                rotationRef.current += (e.clientX - dragRef.current) * 0.012;
+                dragRef.current = e.clientX;
             }
         }}
-        onPointerUp={() => { drag.current = null; }} onPointerCancel={() => { drag.current = null; }}>
+        onPointerUp={() => { dragRef.current = null; }}
+        onPointerCancel={() => { dragRef.current = null; }}
+        onLostPointerCapture={() => { dragRef.current = null; }}>
         <Canvas camera={{ fov: 38, position: [0, 0.74, 0.95] }} dpr={[1, 1.5]} gl={{ alpha: true }}>
             <ambientLight intensity={0.65} />
             <directionalLight position={[3, 4, 5]} intensity={2} />
@@ -124,7 +137,7 @@ export function PortfolioModel({ rotationRef }) {
                     <Lightformer form="rect" intensity={2} position={[-3, 1, 2]} scale={[1, 4, 1]} />
                     <Lightformer form="rect" intensity={2} position={[0, 4, -2]} scale={[4, 2, 1]} />
                 </Environment>
-                <Character progress={progress} rotationRef={rotationRef} />
+                <Character progress={progress} rotationRef={rotationRef} dragRef={dragRef} activeRef={activeRef} autoRotate={autoRotate} />
             </Suspense>
         </Canvas>
     </div>;

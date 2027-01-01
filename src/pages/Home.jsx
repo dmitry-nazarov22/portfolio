@@ -1,4 +1,4 @@
-import { useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import { PortfolioModel } from "../components/PortfolioModel"
 import { Navbar } from "@/components/Navbar"
 import { HeroSection } from "@/components/HeroSection"
@@ -11,6 +11,15 @@ import { EducationSection } from "../components/EducationSection"
 
 export const Home = () => {
     const rotationRef = useRef(0)
+    const [autoRotate, setAutoRotate] = useState(() => !window.matchMedia("(prefers-reduced-motion: reduce)").matches)
+    useEffect(() => {
+        const preference = window.matchMedia("(prefers-reduced-motion: reduce)")
+        const handleChange = () => {
+            if (preference.matches) setAutoRotate(false)
+        }
+        preference.addEventListener("change", handleChange)
+        return () => preference.removeEventListener("change", handleChange)
+    }, [])
     return (
         <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
             {/* Navbar */}
@@ -18,8 +27,8 @@ export const Home = () => {
             {/* Main Content */}
             <main>
             <HeroSection />
-            <AboutSection />
-            <PortfolioModel rotationRef={rotationRef} />
+            <AboutSection autoRotate={autoRotate} onToggleAutoRotate={() => setAutoRotate(value => !value)} />
+            <PortfolioModel rotationRef={rotationRef} autoRotate={autoRotate} />
             <ProjectSection />
             <SkillsSection />
             <EducationSection />

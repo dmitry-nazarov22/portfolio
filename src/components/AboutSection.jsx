@@ -1,8 +1,13 @@
-export const AboutSection = () => (
+export const AboutSection = ({ autoRotate, onToggleAutoRotate }) => (
     <section id="about" className="portfolio-section about-section">
         <div className="about-portrait">
             <div id="about-model-slot" className="about-model-slot" aria-hidden="true" />
-            <p className="model-hint">Drag to rotate</p>
+            <div className="model-hint">
+                <span>Drag to rotate</span>
+                <button type="button" onClick={onToggleAutoRotate}>
+                    {autoRotate ? "Pause rotation" : "Resume rotation"}
+                </button>
+            </div>
         </div>
         <div className="about-copy">
             <h2>About Me</h2>
