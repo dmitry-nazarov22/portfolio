@@ -1,3 +1,5 @@
+import "./ProjectSection.css";
+
 const featuredProjects = [
     {
         title: "FlowLens",
@@ -32,7 +34,7 @@ const featuredProjects = [
         description: "A cross-platform mobile app designed to create, schedule, and publish content across social platforms from one place. Inspired by my wife's content workflow, I'm building Relay with React Native and TypeScript, including the UI/UX and social platform integrations.",
         image: "/portfolio/projects/relay.png",
         imageAlt: "Relay app interface for composing and sharing social media posts",
-        imageLayout: "mobile",
+        imageLayout: "portrait",
         technologies: ["React Native", "TypeScript", "UI/UX Design"],
         features: [],
     },
@@ -104,21 +106,23 @@ const projects = [
 
 const ProjectLinks = ({ project }) => (
     <div className="flex flex-wrap gap-5 text-sm">
-        {(project.sourceUrl || project.githubUrl) && <a href={project.sourceUrl || project.githubUrl} target="_blank" rel="noopener noreferrer">{project.sourceLabel || "GitHub"} ↗</a>}
-        {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">Demo ↗</a>}
-        {project.webUrl && <a href={project.webUrl} target="_blank" rel="noopener noreferrer">Website ↗</a>}
+        {(project.sourceUrl || project.githubUrl) && <a href={project.sourceUrl || project.githubUrl} target="_blank" rel="noopener noreferrer">{project.sourceLabel || "GitHub"}</a>}
+        {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">Demo</a>}
+        {project.webUrl && <a href={project.webUrl} target="_blank" rel="noopener noreferrer">Website</a>}
     </div>
 );
 
 export const ProjectSection = () => (
-    <section id="projects" className="container mx-auto max-w-6xl py-16 md:py-24">
+    <section id="projects" className="portfolio-section py-16 md:py-24">
         <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-10">Selected work</h2>
         <div className="grid md:grid-cols-2 gap-x-10 gap-y-14">
             {featuredProjects.map(project => (
                 <article key={project.title} className="space-y-3">
-                    <div className="aspect-[3/2] bg-card flex items-center justify-center gap-4 p-5 overflow-hidden">
-                        <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" className={project.imageLayout === "phones" ? "max-w-[44%] max-h-full object-contain" : "max-w-full max-h-full object-contain"} />
-                        {project.imageLayout === "phones" && <img src="/portfolio/projects/framescout-form.jpg" alt="FrameScout photoshoot form and hourly forecast" loading="lazy" className="max-w-[44%] max-h-full object-contain" />}
+                    <div className={`featured-media featured-media--${project.imageLayout || "landscape"}`}>
+                        <div className="featured-media-content">
+                            <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" />
+                            {project.imageLayout === "phones" && <img src="/portfolio/projects/framescout-form.jpg" alt="FrameScout photoshoot form and hourly forecast" loading="lazy" />}
+                        </div>
                     </div>
                     <h3 className="text-2xl font-semibold tracking-tight">{project.title}</h3>
                     {(project.label || project.status) && <p className="text-xs opacity-70">{[project.label, project.status].filter(Boolean).join(" · ")}</p>}
@@ -148,7 +152,7 @@ export const ProjectSection = () => (
                     </div>
                 </details>
             ))}
-            <a href="https://github.com/dmitry-nazarov22" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm">Check My Github ↗</a>
+            <a href="https://github.com/dmitry-nazarov22" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm">Check My Github</a>
         </div>
     </section>
 );
