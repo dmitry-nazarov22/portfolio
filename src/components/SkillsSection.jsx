@@ -98,67 +98,18 @@ const techCategories = [
   },
 ];
 
-export const SkillsSection = () => {
-    return <section
-        id="skills"
-        className="py-24 px-4 relative bg-secondary/30"
-    >
-        <div className="container mx-auto max-w-5xl">
-
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-4">
-                Tech <span className="text-primary">Stack</span>
-            </h2>
-
-            <p className="text-center text-muted-foreground max-w-2xl mx-auto mb-12">
-
-            </p>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-
-
-                {techCategories.map((category) => {
-                    const CategoryIcon = category.icon;
-
-                    return (
-                        <div
-                            key={category.title}
-                            className="group rounded-xl border border-primary/10 bg-card p-6 transition-all duration-300 hover:-translate-y-2 hover:border-primary/40 hover:shadow-xl"
-                        >
-                            <div className="flex items-center gap-3 mb-6">
-                                <CategoryIcon className="w-6 h-6 text-primary" />
-
-                                <h3 className="text-xl font-semibold">
-                                    {category.title}
-                                </h3>
-                            </div>
-
-                            <div className="grid grid-cols-2 gap-3">
-                                {category.technologies.map((tech) => {
-                                    const Icon = tech.icon;
-
-                                    return (
-                                        <div
-                                            key={tech.name}
-                                            className="rounded-lg border border-border bg-background/50 p-4 transition-all duration-300 hover:border-primary/40 hover:bg-primary/10 hover:scale-105"
-                                        >
-                                            <Icon
-                                                size={24}
-                                                className="mx-auto mb-3 text-primary"
-                                            />
-
-                                            <p className="text-sm font-medium text-center">
-                                                {tech.name}
-                                            </p>
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                    );
-                })}
-
-            </div>
-
+export const SkillsSection = () => (
+    <section id="skills" className="py-16 md:py-24 px-6">
+        <div className="container mx-auto max-w-6xl grid md:grid-cols-[2fr_3fr] gap-8">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">Tech Stack</h2>
+            <dl>
+                {techCategories.map(category => (
+                    <div key={category.title} className="grid grid-cols-[2fr_3fr] gap-4 py-4 border-b border-border text-sm">
+                        <dt className="font-medium">{category.title}</dt>
+                        <dd className="opacity-75">{category.technologies.map(tech => tech.name).join(", ")}</dd>
+                    </div>
+                ))}
+            </dl>
         </div>
     </section>
-}
+);
