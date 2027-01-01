@@ -1,7 +1,3 @@
-import { useRef, useState } from "react";
-import { ProjectCarousel } from "./ProjectCarousel";
-import { ArrowRight, ArrowLeft } from "lucide-react"
-
 const featuredProjects = [
     {
         title: "FlowLens",
@@ -106,154 +102,53 @@ const projects = [
     },
 ]
 
-export const ProjectSection = () => {
-    const carouselRef = useRef(null);
-    const [activeProject, setActiveProject] = useState(0);
+const ProjectLinks = ({ project }) => (
+    <div className="flex flex-wrap gap-5 text-sm">
+        {(project.sourceUrl || project.githubUrl) && <a href={project.sourceUrl || project.githubUrl} target="_blank" rel="noopener noreferrer">{project.sourceLabel || "GitHub"} ↗</a>}
+        {project.demoUrl && <a href={project.demoUrl} target="_blank" rel="noopener noreferrer">Demo ↗</a>}
+        {project.webUrl && <a href={project.webUrl} target="_blank" rel="noopener noreferrer">Website ↗</a>}
+    </div>
+);
 
-    const goToProject = (index) => {
-        const carousel = carouselRef.current;
-        const slide = carousel.children[index];
-        carousel.scrollTo({
-            left: slide.offsetLeft - carousel.offsetLeft,
-            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
-        });
-    };
-
-    const updateActiveProject = () => {
-        const carousel = carouselRef.current;
-        let closestIndex = 0;
-        let closestDistance = Infinity;
-        Array.from(carousel.children).forEach((slide, index) => {
-            const distance = Math.abs(slide.offsetLeft - carousel.offsetLeft - carousel.scrollLeft);
-            if (distance < closestDistance) {
-                closestDistance = distance;
-                closestIndex = index;
-            }
-        });
-        setActiveProject(closestIndex);
-    };
-    return <section id="projects" className="py-24 px-4 relative">
-        <section className="mb-28 max-w-5xl mx-auto" aria-label="Featured projects" aria-roledescription="carousel">
-
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-                My <span className="text-primary">Projects</span>
-            </h2>
-            <h2 className="text-3xl md:text-4xl font-bold text-center mb-8">
-                <span className="text-primary">Featured</span>
-            </h2>
-            <div
-                id="featured-project-carousel"
-                ref={carouselRef}
-                onScroll={updateActiveProject}
-                tabIndex={0}
-                aria-label="Featured project cards. Use left and right arrow keys to navigate."
-                onKeyDown={(event) => {
-                    if (event.target !== event.currentTarget) return;
-                    if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
-                        event.preventDefault();
-                        goToProject((activeProject + (event.key === "ArrowRight" ? 1 : -1) + featuredProjects.length) % featuredProjects.length);
-                    }
-                }}
-                className="relative flex gap-6 overflow-x-auto snap-x snap-mandatory rounded-2xl [scrollbar-width:none] [&::-webkit-scrollbar]:hidden focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4"
-            >
-                {featuredProjects.map((project, index) => (
-                    <article key={project.title} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${featuredProjects.length}: ${project.title}`} className="w-full shrink-0 snap-start rounded-2xl border border-primary/20 bg-card overflow-hidden shadow-lg">
-                        <div className="grid md:grid-cols-2 h-full">
-                            <div className={project.imageLayout === "phones" ? "flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-800 to-slate-950 p-6" : "flex flex-col items-center justify-center bg-black/10 p-6"}>
-                                {project.imageLayout === "phones" ? (
-                                    <div className="flex items-center justify-center gap-3 sm:gap-5 w-full">
-                                        <img src={project.image} alt={project.imageAlt} className="w-[45%] max-w-[190px] rounded-[1.4rem] border-2 border-slate-600 shadow-xl" loading="lazy" />
-                                        <img src="/portfolio/projects/framescout-form.jpg" alt="FrameScout photoshoot form and hourly forecast" className="w-[45%] max-w-[190px] rounded-[1.4rem] border-2 border-slate-600 shadow-xl mt-10" loading="lazy" />
-                                    </div>
-                                ) : <img
-                                    src={project.image}
-                                    alt={project.imageAlt || project.title}
-                                    className={project.imageLayout === "mobile" ? "w-auto max-w-full h-[320px] md:h-[480px] object-contain rounded-3xl" : "w-full h-[260px] md:h-[480px] object-contain"}
-                                    loading="lazy"
-                                />}
-                                {project.imageCaption && <p className="mt-3 text-center text-xs text-muted-foreground">{project.imageCaption}</p>}
-                            </div>
-                            <div className="p-6 sm:p-10 flex flex-col justify-center">
-                                <p className="text-primary font-semibold mb-3">
-                                    {project.label || (project.status ? "Current Project" : "Featured Project")}
-                                </p>
-                                <h3 className="text-3xl sm:text-4xl font-bold mb-4">{project.title}</h3>
-                                {project.status && (
-                                    <span className="self-center rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-sm font-medium text-primary mb-5">
-                                        {project.status}
-                                    </span>
-                                )}
-                                <p className="text-muted-foreground mb-8">{project.description}</p>
-                                {project.contribution && (
-                                    <div className="mb-6 border-l-2 border-primary/40 pl-4">
-                                        <h4 className="text-sm font-semibold mb-2">My Contribution</h4>
-                                        <p className="text-sm text-muted-foreground">{project.contribution}</p>
-                                    </div>
-                                )}
-                                {project.features.length > 0 && (
-                                    <div className="grid grid-cols-2 gap-3 mb-8">
-                                        {project.features.map(feature => (
-                                            <div key={feature} className="flex items-center gap-2">
-                                                <div className="w-2 h-2 shrink-0 rounded-full bg-primary" />
-                                                {feature}
-                                            </div>
-                                        ))}
-                                    </div>
-                                )}
-                                <div className="flex flex-wrap justify-center gap-3">
-                                    {project.technologies.map(tech => (
-                                        <span key={tech} className="rounded-full bg-primary/10 border border-primary/20 px-3 py-2 text-sm">
-                                            {tech}
-                                        </span>
-                                    ))}
-                                </div>
-                                {(project.demoUrl || project.sourceUrl || project.githubUrl) && (
-                                    <div className="flex flex-wrap gap-4 mt-8">
-                                        {project.demoUrl && <a href={project.demoUrl} className="cosmic-button">Live Demo</a>}
-                                        {(project.sourceUrl || project.githubUrl) && (
-                                            <a href={project.sourceUrl || project.githubUrl} className="px-6 py-2 rounded-full border border-primary hover:bg-primary/10 transition">{project.sourceLabel || "GitHub"}</a>
-                                        )}
-                                    </div>
-                                )}
-                            </div>
+export const ProjectSection = () => (
+    <section id="projects" className="container mx-auto max-w-6xl py-16 md:py-24">
+        <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-10">Selected work</h2>
+        <div className="grid md:grid-cols-2 gap-x-10 gap-y-14">
+            {featuredProjects.map(project => (
+                <article key={project.title} className="space-y-3">
+                    <div className="aspect-[3/2] bg-card flex items-center justify-center gap-4 p-5 overflow-hidden">
+                        <img src={project.image} alt={project.imageAlt || project.title} loading="lazy" className={project.imageLayout === "phones" ? "max-w-[44%] max-h-full object-contain" : "max-w-full max-h-full object-contain"} />
+                        {project.imageLayout === "phones" && <img src="/portfolio/projects/framescout-form.jpg" alt="FrameScout photoshoot form and hourly forecast" loading="lazy" className="max-w-[44%] max-h-full object-contain" />}
+                    </div>
+                    <h3 className="text-2xl font-semibold tracking-tight">{project.title}</h3>
+                    {(project.label || project.status) && <p className="text-xs opacity-70">{[project.label, project.status].filter(Boolean).join(" · ")}</p>}
+                    <p className="text-sm opacity-85 leading-relaxed">{project.description}</p>
+                    {project.contribution && <p className="text-sm opacity-85 leading-relaxed">{project.contribution}</p>}
+                    <p className="text-xs opacity-75">{project.technologies.join(" · ")}</p>
+                    {project.features.length > 0 && <details className="text-sm"><summary className="cursor-pointer">Features</summary><ul className="list-disc pl-5 mt-2">{project.features.map(feature => <li key={feature}>{feature}</li>)}</ul></details>}
+                    <ProjectLinks project={project} />
+                </article>
+            ))}
+        </div>
+        <div className="mt-20">
+            <h3 className="text-2xl font-semibold tracking-tight mb-5">More projects</h3>
+            {projects.map(project => (
+                <details key={project.id} className="group border-b border-border">
+                    <summary className="flex items-center justify-between cursor-pointer py-5 list-none [&::-webkit-details-marker]:hidden">
+                        {project.title}<span aria-hidden="true" className="group-open:hidden">+</span><span aria-hidden="true" className="hidden group-open:inline">−</span>
+                    </summary>
+                    <div className="grid md:grid-cols-2 gap-6 pb-6">
+                        <img src={project.image} alt={project.title} loading="lazy" className="w-full max-h-64 object-contain bg-card p-4" />
+                        <div className="space-y-3 text-sm">
+                            <p>{project.description}</p>
+                            {project.contribution && <p>{project.contribution}</p>}
+                            <p className="opacity-75">{project.tags.join(" · ")}</p>
+                            <ProjectLinks project={project} />
                         </div>
-                    </article>
-                ))}
-            </div>
-            <div className="flex items-center justify-center gap-5 mt-6">
-                <button type="button" onClick={() => goToProject((activeProject - 1 + featuredProjects.length) % featuredProjects.length)} aria-label="Previous featured project" aria-controls="featured-project-carousel" className="p-3 rounded-full border border-primary/30 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary">
-                    <ArrowLeft size={20} />
-                </button>
-                <div className="flex gap-2">
-                    {featuredProjects.map((project, index) => (
-                        <button key={project.title} type="button" onClick={() => goToProject(index)} aria-label={`Show ${project.title}`} aria-current={activeProject === index ? "true" : undefined} aria-controls="featured-project-carousel" className="p-3 rounded-full focus-visible:outline-2 focus-visible:outline-primary">
-                            <span className={`block h-2 rounded-full transition-all motion-reduce:transition-none ${activeProject === index ? "w-6 bg-primary" : "w-2 bg-primary/30"}`} />
-                        </button>
-                    ))}
-                </div>
-                <button type="button" onClick={() => goToProject((activeProject + 1) % featuredProjects.length)} aria-label="Next featured project" aria-controls="featured-project-carousel" className="p-3 rounded-full border border-primary/30 hover:bg-primary/10 focus-visible:outline-2 focus-visible:outline-primary">
-                    <ArrowRight size={20} />
-                </button>
-            </div>
-            <p className="sr-only" aria-live="polite" aria-atomic="true">{featuredProjects[activeProject].title}, {activeProject + 1} of {featuredProjects.length}</p>
-
-        </section>
-        <div className="mx-auto max-w-6xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-                <span className="text-primary"> Others: </span>
-            </h2>
-
-            <ProjectCarousel projects={projects} />
-
-            <div className="text-center mt-12">
-                <a
-                    className="cosmic-button w-fit flex items-center mx-auto gap-2"
-                    target="_blank"
-                    href="https://github.com/dmitry-nazarov22"
-                >
-                    Check My Github <ArrowRight size={16} />
-                </a>
-            </div>
+                    </div>
+                </details>
+            ))}
+            <a href="https://github.com/dmitry-nazarov22" target="_blank" rel="noopener noreferrer" className="inline-block mt-6 text-sm">Check My Github ↗</a>
         </div>
     </section>
-};
+);
