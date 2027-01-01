@@ -7,16 +7,17 @@ export const AboutSection = () => (
         <div className="about-copy">
             <h2>About Me</h2>
             <h3>Hi, I'm Dmitry Nazarov</h3>
-            <p>I'm a final-year IT student at Tampere University of Applied Sciences focused on full-stack and mobile development. I enjoy building backend services and cross-platform applications with React Native and TypeScript.</p>
-            <p>I worked on backend development and team coordination for FlowLens, a project for Ingenics AG, including dataset extraction, AI-assisted mapping, standardization and AWS deployment. I also built FrameScout, a cross-platform photoshoot planner with Expo, local storage and weather integration.</p>
-            <p>I'm looking for a Spring 2027 software development internship where I can contribute to a development team and grow as an engineer.</p>
+            <p>I'm a final-year IT student at Tampere University of Applied Sciences. I build mobile apps with React Native and TypeScript, as well as web applications and backend services.</p>
+            <p>My mobile projects include FrameScout, a photoshoot planner, and Relay, a social content app in development. I also built Echo, a full-stack blogging platform with authentication and social features.</p>
+            <p>For FlowLens, a factory data analysis platform for Ingenics AG, I worked on the backend and helped organize and coordinate team tasks.</p>
+            <p>I'm looking for a software development internship starting in Spring 2027.</p>
             <div className="about-actions">
                 <a className="cv-link" href={import.meta.env.BASE_URL + "documents/CV-NAZAROV-DMITRY.pdf"} target="_blank" rel="noopener noreferrer">Download CV</a>
                 <a href="#contact">Get In Touch</a>
             </div>
             <dl className="personal-details">
                 <div><dt>Based in</dt><dd>Tampere, Finland.</dd></div>
-                <div><dt>Development Focus</dt><dd>Web applications, mobile development, and REST APIs</dd></div>
+                <div><dt>Development Focus</dt><dd>Mobile development, web applications and REST APIs</dd></div>
                 <div><dt>Languages</dt><dd>Finnish | English | Russian</dd></div>
             </dl>
         </div>
