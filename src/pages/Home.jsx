@@ -1,3 +1,4 @@
+import { PortfolioModel } from "../components/PortfolioModel"
 import { Navbar } from "@/components/Navbar"
 import { HeroSection } from "@/components/HeroSection"
 import { AboutSection } from "../components/AboutSection"
@@ -16,6 +17,7 @@ export const Home = () => {
             <main>
             <HeroSection />
             <AboutSection />
+            <PortfolioModel />
             <ProjectSection />
             <SkillsSection />
             <EducationSection />
