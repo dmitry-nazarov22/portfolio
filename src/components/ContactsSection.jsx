@@ -9,6 +9,6 @@ export const ContactSection = () => (
             <a href="https://www.linkedin.com/in/dmitry-nazarov-85b2a9348" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             <a href="https://www.instagram.com/nnnazarov.dmitry?igsh=eG0yMGFhYTJ6NjQ3&utm_source=qr" target="_blank" rel="noopener noreferrer">Instagram</a>
         </div>
-        <p className="text-sm opacity-75 max-w-xl">Looking for a motivated junior developer? I'd be happy to discuss internships, graduate roles, or junior software engineering opportunities.</p>
+        <p className="text-sm opacity-75 max-w-xl">Available for software development internships and junior developer roles.</p>
     </section>
 );

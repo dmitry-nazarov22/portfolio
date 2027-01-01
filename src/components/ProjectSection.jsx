@@ -5,8 +5,8 @@ const featuredProjects = [
         title: "FlowLens",
         label: "Client project",
         status: "Team project",
-        description: "A material-flow analysis platform developed with a team for Ingenics AG. FlowLens imports factory datasets, helps users review AI-assisted field mappings, and visualizes transitions between production areas in an interactive Sankey diagram.",
-        contribution: "I worked on backend development and team coordination, including data extraction, schema recognition, mapping review and standardization. I also deployed FlowLens on AWS.",
+        description: "A platform for importing factory datasets, reviewing AI-assisted field mappings and visualizing material flows in a Sankey diagram.",
+        contribution: "I worked as a backend developer, building parts of the extraction, schema recognition and standardization workflow. I also helped organize and coordinate team tasks and deployed FlowLens on AWS.",
         image: "/portfolio/projects/flowlens-sankey.jpg",
         imageAlt: "FlowLens Sankey interface showing transitions between synthetic factory areas",
         imageCaption: "FlowLens Sankey view with synthetic factory data",
@@ -20,7 +20,7 @@ const featuredProjects = [
         title: "FrameScout",
         label: "Mobile project",
         status: "v1.0.0",
-        description: "A cross-platform photoshoot planner for photographers. Users can organize shoots and reference photos, compare hourly forecasts, and plan a shoot time using Open-Meteo data.",
+        description: "A mobile planner for organizing photoshoots, saving reference photos and comparing hourly weather forecasts.",
         image: "/portfolio/projects/framescout-home.jpg",
         imageAlt: "FrameScout home screen",
         imageLayout: "phones",
@@ -31,7 +31,7 @@ const featuredProjects = [
     {
         title: "Relay",
         status: "In development",
-        description: "A cross-platform mobile app designed to create, schedule, and publish content across social platforms from one place. Inspired by my wife's content workflow, I'm building Relay with React Native and TypeScript, including the UI/UX and social platform integrations.",
+        description: "A mobile app in development for preparing, scheduling and publishing content across social platforms.",
         image: "/portfolio/projects/relay.png",
         imageAlt: "Relay app interface for composing and sharing social media posts",
         imageLayout: "portrait",
@@ -39,9 +39,9 @@ const featuredProjects = [
         features: [],
     },
     {
-    title: "Echo text-based blog app",
+    title: "Echo",
     description:
-        "A full-stack social platform where users can register, log in, publish posts and interact with other users.",
+        "A full-stack blogging platform with user authentication, posts and social interactions.",
     image: "/portfolio/projects/echo.png",
     technologies: [
         "Node.js",
@@ -66,8 +66,8 @@ const projects = [
     {
         id: 1,
         title: "LIFT - mobile game",
-        description: "A team-developed mobile game built in Godot where players operate a moffet in an automated warehouse before the battery runs out.",
-        contribution: "Co-developed the game as part of a two-person programming team, primarily through pair programming. Took primary responsibility for driving mechanics, headlights, and sound design.",
+        description: "A mobile warehouse game built in Godot as a team project.",
+        contribution: "I worked in a two-person programming team, focusing on driving mechanics, headlights and sound design.",
         image: "/portfolio/projects/lift-project.png",
         tags: ["C#", "Team", "Android", "Godot"],
         githubUrl: "https://github.com/TeamGGames/L-I-F-T",
@@ -77,7 +77,7 @@ const projects = [
     {
         id: 2,
         title: "Java Contact Manager",
-        description: "A Java application for creating, viewing, updating, and deleting contacts through either a command-line interface or a JavaFX desktop interface. The project combines custom data structures with a layered architecture, putting object-oriented programming concepts into practice in a complete contact-management workflow.",
+        description: "A Java contact management application with JavaFX and command-line interfaces, custom data structures and a layered architecture.",
         image: "/portfolio/projects/contact-project.png",
         tags: ["Java", "JavaFX", "OOP", "CRUD"],
         githubUrl: "https://github.com/dmitry-nazarov22/oo-project",
@@ -86,7 +86,7 @@ const projects = [
     {
         id: 3,
         title: "TUNNEL",
-        description: "A command-line text adventure built in Python, where players explore a story through choices and branching paths. Story content is stored in JSON, keeping the narrative separate from the game logic and making it easier to extend the adventure with new scenes and decisions.",
+        description: "A branching command-line text adventure built in Python, with story content stored in JSON.",
         image: "/portfolio/projects/tunnel-project.png",
         tags: ["Python", "CLI", "JSON"],
         githubUrl: "https://github.com/dmitry-nazarov22/tunnel-text-adventure-py",
@@ -95,7 +95,7 @@ const projects = [
     {
         id: 4,
         title: "Weather App",
-        description: "A responsive weather application built with React and JavaScript, using the OpenWeather API to bring external weather data into the interface. The project focuses on presenting that information in a readable layout that adapts to desktop and mobile screens, connecting API-driven functionality with responsive frontend development.",
+        description: "A responsive React weather application displaying live data from the OpenWeather API.",
         image: "/portfolio/projects/weather-project.png",
         tags: ["React", "JavaScript", "API"],
         githubUrl: "https://github.com/dmitry-nazarov22/react-weather-app",
