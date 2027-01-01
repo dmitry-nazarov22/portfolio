@@ -65,27 +65,21 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 47% 11%;
-
-    --card: 0 0% 100%;
-
-    --primary: 223 33% 50%;
-    --primary-foreground: 220 40% 98%;
-
-    --border: 214 32% 91%;
+    --background: 48 21% 94%;
+    --foreground: 60 3% 8%;
+    --card: 48 12% 89%;
+    --primary: 60 3% 8%;
+    --primary-foreground: 48 21% 94%;
+    --border: 48 8% 80%;
   }
 
   .dark {
-    --background: 222 47% 4%;
-    --foreground: 213 31% 91%;
-
-    --card: 222 47% 8%;
-
-    --primary: 223 33% 50%;
-    --primary-foreground: 213 31% 91%;
-
-    --border: 217 33% 20%;
+    --background: 60 3% 8%;
+    --foreground: 48 21% 94%;
+    --card: 60 2% 13%;
+    --primary: 48 21% 94%;
+    --primary-foreground: 60 3% 8%;
+    --border: 60 2% 23%;
   }
 
   * {
@@ -159,7 +153,7 @@
   max-width: 100%;
   margin: 0 auto;
   padding: 0;
-  text-align: center;
+  text-align: left;
 }
 
 .project-carousel-track {
@@ -257,3 +251,8 @@
     display: none;
   }
 }
+
+body { font-family: Inter, Arial, Helvetica, sans-serif; }
+main a:hover { text-decoration: underline; text-underline-offset: 4px; }
+main a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
