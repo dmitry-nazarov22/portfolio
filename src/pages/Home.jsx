@@ -1,3 +1,4 @@
+import { useRef } from "react"
 import { PortfolioModel } from "../components/PortfolioModel"
 import { Navbar } from "@/components/Navbar"
 import { HeroSection } from "@/components/HeroSection"
@@ -9,6 +10,7 @@ import { Footer } from "../components/Footer"
 import { EducationSection } from "../components/EducationSection"
 
 export const Home = () => {
+    const rotationRef = useRef(0)
     return (
         <div className="min-h-screen bg-background text-foreground overflow-x-hidden">
             {/* Navbar */}
@@ -17,7 +19,7 @@ export const Home = () => {
             <main>
             <HeroSection />
             <AboutSection />
-            <PortfolioModel />
+            <PortfolioModel rotationRef={rotationRef} />
             <ProjectSection />
             <SkillsSection />
             <EducationSection />
